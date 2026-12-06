@@ -1,4 +1,5 @@
 import collections
+import math
 import sys
 
 import p1
@@ -6,9 +7,8 @@ import p1
 
 def get_answer(input_text: str):
     numbers = p1.get_numbers(input_text)
-    counter = list(collections.Counter(numbers).items())
-    counter.sort(key=lambda x: x[1])
-    return counter[0][0] * counter[1][0] * counter[2][0]
+    least_common = collections.Counter(numbers).most_common()[-3:]
+    return math.prod(num for num, _ in least_common)
 
 
 if __name__ == "__main__":

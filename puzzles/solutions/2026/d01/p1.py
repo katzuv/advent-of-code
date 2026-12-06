@@ -1,4 +1,5 @@
 import collections
+import math
 import sys
 
 input_example = """
@@ -13,7 +14,7 @@ def get_answer(input_text: str):
     numbers = get_numbers(input_text)
     counter = collections.Counter(numbers)
     three_most_common = counter.most_common(3)
-    return three_most_common[0][0] * three_most_common[1][0] * three_most_common[2][0]
+    return math.prod(num for num, _ in three_most_common)
 
 
 if __name__ == "__main__":
